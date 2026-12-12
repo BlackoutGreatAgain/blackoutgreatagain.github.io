@@ -15,4 +15,11 @@ async function refresh(){if(busy)return;const w=currentWeek();if(w!==week){week=
 btn.onclick=async()=>{if(busy||!ready||!player||joined===week)return;busy=true;++generation;const w=week;render();status.textContent='Signing up…';try{const n=await rpc('join_drop',{p_player_id:player});if(w===currentWeek()){joined=w;try{localStorage.setItem('mbga-joined',w);}catch(e){}count.textContent=n.toLocaleString('en-US');status.textContent='See you on the battleground!';}}catch(e){status.textContent='Signup could not be confirmed. Please try again.';}finally{busy=false;render();if(w!==currentWeek())refresh();}};
 refresh();setInterval(refresh,30000);setInterval(()=>{if(week!==currentWeek()&&!busy)refresh();},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 })();
-</script></body></html>
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29f7903aca4847d0b95013c819232818"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>
